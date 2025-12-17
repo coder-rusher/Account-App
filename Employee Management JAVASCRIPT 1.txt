@@ -1,0 +1,66 @@
+const form = document.getElementById('employeeForm');
+const table = document.getElementById('employeeTable');
+const submitButton = form.querySelector('button');
+
+let employees = JSON.parse(localStorage.getItem('employees')) || [];
+let editIndex = -1;
+
+function renderEmployees() {
+  table.innerHTML = '';
+  employees.forEach((emp, index) => {
+    const row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${emp.name}</td>
+      <td>${emp.position}</td>
+      <td>${emp.department}</td>
+      <td>${emp.salary}</td>
+      <td>${emp.status}</td>
+      <td>
+        <span class="edit" onclick="editEmployee(${index})">Edit</span>
+        <span class="delete" onclick="deleteEmployee(${index})">Delete</span>
+      </td>
+    `;
+    table.appendChild(row);
+  });
+  localStorage.setItem('employees', JSON.stringify(employees));
+}
+
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  const employee = {
+    name: empName.value,
+    position: empPosition.value,
+    department: empDepartment.value,
+    salary: empSalary.value,
+    status: empStatus.value
+  };
+
+  if(editIndex === -1){
+    employees.push(employee);
+  } else {
+    employees[editIndex] = employee;
+    submitButton.textContent = 'Add Employee';
+    editIndex = -1;
+  }
+
+  form.reset();
+  renderEmployees();
+});
+
+function deleteEmployee(index) {
+  employees.splice(index, 1);
+  renderEmployees();
+}
+
+function editEmployee(index) {
+  const emp = employees[index];
+  empName.value = emp.name;
+  empPosition.value = emp.position;
+  empDepartment.value = emp.department;
+  empSalary.value = emp.salary;
+  empStatus.value = emp.status;
+  submitButton.textContent = 'Update Employee';
+  editIndex = index;
+}
+
+renderEmployees();

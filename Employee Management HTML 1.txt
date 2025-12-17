@@ -1,0 +1,31 @@
+<div class="container">
+  <h1>Employee Management App</h1>
+
+  <!-- Employee Form -->
+  <form id="employeeForm">
+    <input type="text" id="empName" placeholder="Employee Name" required>
+    <input type="text" id="empPosition" placeholder="Position" required>
+    <input type="text" id="empDepartment" placeholder="Department" required>
+    <input type="number" id="empSalary" placeholder="Salary" required>
+    <select id="empStatus">
+      <option value="Active">Active</option>
+      <option value="Inactive">Inactive</option>
+    </select>
+    <button type="submit">Add Employee</button>
+  </form>
+
+  <!-- Employee Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="employeeTable"></tbody>
+  </table>
+</div>
